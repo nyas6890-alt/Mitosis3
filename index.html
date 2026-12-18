@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>آزمایشگاه مجازی میتوز در ریشه پیاز</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap');
+:root{--bg:#061522;--panel:rgba(13,42,61,.88);--line:rgba(118,224,220,.25);--cyan:#54ded5;--green:#8ce5a5;--blue:#6bb7ff;--gold:#ffd477;--text:#e9f8fb;--muted:#a9c8d2}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 18% 0%,#1b6470 0%,transparent 34%),radial-gradient(ellipse at 90% 18%,#173f69 0%,transparent 32%),linear-gradient(145deg,#061522,#092b3c 52%,#04131f);color:var(--text);font-family:'Vazirmatn',Tahoma,sans-serif;min-height:100vh}
+button,input,select,textarea{font:inherit}button{border:1px solid var(--line);background:linear-gradient(135deg,#14566a,#12364f);color:#fff;padding:9px 13px;border-radius:12px;cursor:pointer;transition:.2s}button:hover{filter:brightness(1.2);transform:translateY(-1px)}button:disabled{opacity:.4;cursor:not-allowed;transform:none}.primary{background:linear-gradient(135deg,#087e83,#176b87);border-color:#65e8dc}.gold{background:linear-gradient(135deg,#92651d,#6e4b17);border-color:#e6c16c}.danger{background:#713a49}.muted{color:var(--muted)}header{padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);background:#071b2be8;position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}h1{font-size:clamp(18px,3vw,27px);margin:0;color:#d9ffff}header p{margin:3px 0 0;color:var(--muted);font-size:12px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,#5de1d6,#2372a4);display:grid;place-items:center;font-size:23px;color:#052536;box-shadow:0 0 24px #48d6cf55}.head-actions{display:flex;gap:8px;flex-wrap:wrap}
+main{max-width:1450px;margin:auto;padding:16px}.welcome{padding:22px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(110deg,#0d3d50dd,#0a2638dd);margin-bottom:15px;display:flex;justify-content:space-between;gap:16px;align-items:center}.welcome h2{margin:0 0 5px;color:var(--cyan)}.welcome p{margin:0;color:#c3dce4}.stats{display:flex;gap:8px;flex-wrap:wrap}.stat{background:#0b2638;border:1px solid var(--line);padding:8px 13px;border-radius:12px;text-align:center;min-width:80px}.stat b{display:block;color:var(--green);font-size:19px}.layout{display:grid;grid-template-columns: minmax(0,1.55fr) minmax(280px,.8fr);gap:14px}.panel{background:linear-gradient(145deg,rgba(17,54,72,.94),rgba(7,28,43,.96));border:1px solid var(--line);border-radius:18px;padding:15px;box-shadow:0 12px 35px #0003;min-width:0}.panel h3{margin:0 0 10px;color:var(--cyan);font-size:17px}.scene-wrap{position:relative;min-height:400px;box-shadow:inset 0 0 55px #4bd7d522,0 12px 35px #0005;border-radius:15px;overflow:hidden;background:radial-gradient(ellipse at center,#16485a,#071b2b 75%);border:1px solid #286276}.scene-wrap canvas{display:block;width:100%;height:420px;touch-action:none}.scene-label{position:absolute;top:12px;right:12px;background:#061b2bd9;padding:7px 11px;border:1px solid var(--line);border-radius:10px;font-size:12px}.scene-hint{position:absolute;bottom:10px;left:12px;background:#061b2bd9;padding:6px 10px;border-radius:9px;font-size:11px;color:var(--muted)}.toolbar{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:14px 0}.tab{background:#0b2a3d}.tab.active{background:#087d83;border-color:#68e9df}.section{display:none}.section.active{display:block}.info{background:#0b2c3d;border:1px solid #286174;border-radius:13px;padding:12px;margin:9px 0;line-height:1.9}.notice{border-right:3px solid var(--gold);padding:8px 12px;background:#46391d55;border-radius:8px;color:#ffe7b0;font-size:13px;margin:10px 0}.control-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:9px}.control{background:#0a2638;padding:10px;border:1px solid var(--line);border-radius:12px}.control label{display:block;font-size:12px;color:var(--muted);margin-bottom:6px}.control input,.control select,.control textarea,input,select,textarea{width:100%;background:#061c2b;color:var(--text);border:1px solid #326477;border-radius:9px;padding:8px}.control input[type=range]{padding:0;accent-color:var(--cyan)}.stage-view{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.8fr);gap:12px;align-items:center}.cellcanvas{width:100%;height:260px;background:#061b2b;border:1px solid var(--line);border-radius:14px}.stage-buttons{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}.stage-buttons button{font-size:12px;padding:7px 10px}.meter{height:9px;border-radius:20px;background:#17394a;overflow:hidden}.meter span{display:block;height:100%;background:linear-gradient(90deg,#35b9bb,#8ce5a5);width:0%}.cells{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:10px 0}.cell{aspect-ratio:1;border:1px solid #49879a;border-radius:9px;background:#0b3445;display:grid;place-items:center;font-size:20px;cursor:pointer}.cell.selected{outline:2px solid var(--gold);background:#31513d}.pill{display:inline-block;border:1px solid var(--line);border-radius:30px;padding:3px 9px;color:var(--green);font-size:12px;margin:2px}.mission{display:flex;align-items:center;gap:9px;padding:8px 0;border-bottom:1px solid #244656}.mission input{width:auto;accent-color:var(--green)}.mission.done{color:#8ce5a5}.question{font-size:15px;line-height:1.9}.option{display:block;text-align:right;width:100%;margin:7px 0;background:#0b2b3e}.option.correct{border-color:#7be39a;background:#164a3a}.option.wrong{border-color:#f18a8a;background:#542b35}.chart{display:flex;gap:14px;align-items:center;flex-wrap:wrap}.pie{width:145px;height:145px;border-radius:50%;background:conic-gradient(#69c9e8 0 40%,#8ce5a5 40% 60%,#ffd477 60% 80%,#b49aff 80%);border:5px solid #0a2638}.barlist{flex:1;min-width:190px}.barrow{display:grid;grid-template-columns:70px 1fr 30px;gap:6px;align-items:center;margin:8px 0;font-size:12px}.bar{height:10px;background:#183c4d;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--cyan)}.footer{text-align:center;color:#8eb1be;font-size:12px;padding:20px}.small{font-size:12px}.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hidden{display:none!important}.certificate{background:#f8f3df;color:#253744;border:8px double #b28a3c;border-radius:12px;padding:25px;text-align:center;margin-top:12px}.certificate h2{color:#856222}.certificate strong{font-size:22px;color:#176d72}.toast{position:fixed;bottom:20px;left:20px;background:#0b5360;border:1px solid #6be4da;padding:12px 17px;border-radius:12px;z-index:20;box-shadow:0 5px 25px #0008;display:none}
+@media(max-width:850px){.layout{grid-template-columns:1fr}.scene-wrap canvas{height:340px}.stage-view{grid-template-columns:1fr}.welcome{display:block}.stats{margin-top:12px}}@media(max-width:500px){main{padding:9px}header{padding:10px}.head-actions button{font-size:11px;padding:7px}.scene-wrap canvas{height:300px}.cells{grid-template-columns:repeat(5,1fr)}.two{grid-template-columns:1fr}}
+@media print{body{background:white;color:#111}.no-print,header,main>.welcome,.tabs,.panel:not(#reportPanel){display:none!important}#reportPanel{display:block!important;background:white;color:#111;border:0}.certificate{display:block!important;page-break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><div class="logo">⚗</div><div><h1>آزمایشگاه مجازی زیست‌شناسی</h1><p>مشاهده تقسیم رشتمان (میتوز) در یاخته‌های نوک ریشه پیاز</p></div></div>
+ <div class="head-actions"><button id="soundBtn">🔊 صدا: روشن</button><button id="fullBtn">⛶ تمام‌صفحه</button><button class="danger" id="resetBtn">شروع مجدد</button></div>
+</header>
+<main>
+ <section class="welcome">
+  <div><h2>به آزمایشگاه مجازی زیست‌شناسی خوش آمدید</h2><p>امروز شما یک دانشمند سلولی هستید! از پرورش پیاز تا مشاهده کروموزوم‌ها، آزمایش را خودتان انجام دهید.</p><div class="pill">آزمایش شبیه‌سازی‌شده آموزشی</div><div class="pill">مناسب موبایل و رایانه</div></div>
+  <div class="stats"><div class="stat"><b id="score">۰</b><span class="small">امتیاز</span></div><div class="stat"><b id="dayStat">۱</b><span class="small">روز رشد</span></div><div class="stat"><b id="missionStat">۰/۷</b><span class="small">مأموریت</span></div></div>
+ </section>
+ <div class="layout">
+  <div>
+   <section class="panel">
+    <h3>🌐 محیط سه‌بعدی آزمایشگاه</h3>
+    <div class="scene-wrap"><div class="scene-label" id="sceneLabel">نمای آزمایشگاه | پیاز در ظرف آب</div><canvas id="world"></canvas><div class="scene-hint">برای چرخش: لمس و کشیدن • برای زوم: دو انگشت یا چرخ ماوس</div></div>
+    <div class="toolbar"><button class="primary" id="growBtn">🌱 یک روز رشد</button><button id="waterBtn">💧 تعویض آب</button><button id="turnBtn">↻ چرخاندن پیاز</button><button id="rootBtn">🔬 نمایش ریشه</button><button id="labBtn">🧫 نمای میز آزمایش</button></div>
+    <div class="control-grid" style="margin-top:10px">
+     <div class="control"><label>سطح آب ظرف</label><input id="waterLevel" type="range" min="15" max="90" value="55"></div>
+     <div class="control"><label>روز رشد</label><input id="dayRange" type="range" min="1" max="4" value="1"></div>
+     <div class="control"><label>نمای دوربین</label><select id="cameraMode"><option value="lab">آزمایشگاه</option><option value="root">ریشه نزدیک</option><option value="scope">میکروسکوپ</option></select></div>
+    </div>
+   </section>
+   <nav class="tabs no-print">
+    <button class="tab active" data-tab="growth">۱. پرورش پیاز</button><button class="tab" data-tab="root">۲. ساختمان ریشه</button><button class="tab" data-tab="sample">۳. آماده‌سازی نمونه</button><button class="tab" data-tab="scope">۴. میکروسکوپ</button><button class="tab" data-tab="mitosis">۵. مراحل میتوز</button><button class="tab" data-tab="count">۶. شمارش سلولی</button><button class="tab" data-tab="missions">۷. مأموریت‌ها</button><button class="tab" data-tab="quiz">بانک سؤال</button><button class="tab" data-tab="report">دفتر پژوهش</button>
+   </nav>
+   <section class="panel section active" id="growth">
+    <h3>🌱 پرورش پیاز در آب</h3><p>پیاز را طوری در ظرف قرار دهید که بخش پایینی آن با آب تماس داشته باشد. ریشه‌های سفید از صفحهٔ قاعده‌ای پیاز رشد می‌کنند.</p>
+    <div class="control-grid"><div class="control"><label>گذر زمان</label><button class="primary" id="dayBtn">گذر یک روز</button></div><div class="control"><label>طول تقریبی ریشه‌ها</label><b id="rootLength">۰٫۵ سانتی‌متر</b></div><div class="control"><label>تعداد ریشه‌های قابل مشاهده</label><b id="rootNumber">۴</b></div></div>
+    <div class="notice">در این مدل، رشد ریشه‌ها برای آموزش به‌صورت شبیه‌سازی‌شده نمایش داده می‌شود و با سرعت واقعی رشد پیاز یکسان نیست.</div>
+    <button class="primary" id="growthDone">ثبت پایان پرورش و رفتن به مرحله بعد</button>
+   </section>
+   <section class="panel section" id="root">
+    <h3>🧬 تشریح ساختمان طولی ریشه</h3><p>روی هر ناحیه بزنید تا نقش آن را بررسی کنید. برای تهیه نمونه، بخش مریستمی نزدیک نوک ریشه مناسب است.</p>
+    <div class="two"><div class="info"><button class="option" data-zone="cap">① کلاهک ریشه</button><button class="option" data-zone="meristem">② ناحیه مریستمی</button><button class="option" data-zone="elongation">③ ناحیه طویل‌شدن</button><button class="option" data-zone="differentiation">④ ناحیه تمایز</button><div id="zoneInfo" class="small muted">یک ناحیه را انتخاب کنید.</div></div><div><canvas id="rootDiagram" class="cellcanvas" style="height:220px"></canvas></div></div>
+    <button class="primary" id="zoneDone">انتخاب ناحیه مریستمی و ثبت</button>
+   </section>
+   <section class="panel section" id="sample">
+    <h3>🧪 آماده‌سازی نمونه میکروسکوپی</h3><p>مراحل را به ترتیب انجام دهید. ابزارها در این محیط کاملاً مجازی‌اند.</p>
+    <div class="meter"><span id="sampleProgress"></span></div><p id="sampleStatus" class="muted small">مرحله ۰ از ۸</p>
+    <div class="control-grid">
+     <div class="control"><label>۱. برداشتن ریشه با پنس</label><button data-sample="0">برداشتن ریشه</button></div>
+     <div class="control"><label>۲. برش نوک ریشه</label><button data-sample="1">برش مجازی نوک</button></div>
+     <div class="control"><label>۳. انتقال به لام</label><button data-sample="2">قرار دادن روی لام</button></div>
+     <div class="control"><label>۴. افزودن محلول آماده‌سازی</label><button data-sample="3">افزودن محلول</button></div>
+     <div class="control"><label>۵. رنگ‌آمیزی</label><button data-sample="4">رنگ‌آمیزی نمونه</button></div>
+     <div class="control"><label>۶. قرار دادن لامل</label><button data-sample="5">گذاشتن لامل</button></div>
+     <div class="control"><label>۷. فشردن نمونه</label><button data-sample="6">فشردن آرام</button></div>
+     <div class="control"><label>۸. انتقال به میکروسکوپ</label><button data-sample="7">انتقال لام</button></div>
+    </div><div id="sampleFeedback" class="info">مرحله ۱: ریشه سفید و جوان را با پنس بردارید. فقط نوک ۱ تا ۲ میلی‌متری ریشه برای بررسی میتوز مناسب است.</div>
+    <div class="info" id="sampleStepGuide"><b>راهنمای همین مرحله</b><p class="small" id="sampleStepText">پنس را نزدیک نوک ریشه قرار دهید و ریشه را بدون له‌کردن جدا کنید. در نمونه واقعی، بخش مریستمی درست پشت کلاهک قرار دارد.</p><div class="toolbar"><button class="primary" id="sampleNext">انجام مرحله و ادامه ←</button></div></div>
+   </section>
+   <section class="panel section" id="scope">
+    <h3>🔬 میکروسکوپ مجازی</h3><p>با انتخاب بزرگ‌نمایی و حرکت در میدان دید، یاخته‌ها را بررسی کنید. هر خانه یک یاختهٔ شماتیک است؛ برای دسته‌بندی روی آن بزنید.</p>
+    <div class="control-grid"><div class="control"><label>بزرگ‌نمایی</label><select id="magnification"><option>۴۰×</option><option>۱۰۰×</option><option selected>۴۰۰×</option></select></div><div class="control"><label>شدت نور</label><input id="light" type="range" min="10" max="100" value="70"></div><div class="control"><label>وضوح تصویر</label><input id="focus" type="range" min="1" max="10" value="7"></div><div class="control"><label>حرکت میدان دید</label><input id="field" type="range" min="0" max="100" value="50"></div></div>
+    <div class="info"><b>میدان دید:</b> <span id="fieldLabel">مرکز نمونه</span> • <b>وضوح:</b> <span id="focusLabel">جست‌وجوی دقیق</span></div>
+    <div id="cells" class="cells"></div><div class="small muted" id="cellHint">سلول‌ها را انتخاب کنید و مرحلهٔ میتوز را از فهرست مشخص کنید.</div>
+    <div class="control-grid"><div class="control"><label>مرحلهٔ سلول انتخاب‌شده</label><select id="cellStage"><option value="interphase">اینترفاز</option><option value="prophase">پروفاز</option><option value="metaphase">متافاز</option><option value="anaphase">آنافاز</option><option value="telophase">تلوفاز</option></select></div><div class="control"><label>ثبت دسته‌بندی</label><button class="primary" id="classify">ثبت مشاهده</button></div></div>
+   </section>
+   <section class="panel section" id="mitosis">
+    <h3>🧫 شبیه‌ساز سه‌بعدی مراحل تقسیم میتوز</h3>
+    <div class="stage-view"><canvas id="cellCanvas" class="cellcanvas"></canvas><div><div class="pill" id="stageName">اینترفاز</div><p id="stageDesc" class="small" style="line-height:1.9">هسته مشخص است و ماده ژنتیکی به صورت کروماتین پراکنده دیده می‌شود.</p><div class="meter"><span id="stageMeter"></span></div><p class="small muted" id="stageCounter">مرحله ۱ از ۶</p></div></div>
+    <div class="stage-buttons"><button id="prevStage">◀ قبلی</button><button class="primary" id="playStage">▶ شروع</button><button id="pauseStage">⏸ توقف</button><button id="nextStage">بعدی ▶</button><button id="stepStage">فریم‌به‌فریم</button><button id="slowStage">🐢 حرکت آهسته</button><button id="repeatStage">↻ تکرار</button></div>
+    <div class="stage-buttons" id="stageSelect"></div>
+    <div class="info small"><b>آنچه در این مرحله باید ببینید:</b> در اینترفاز کروماتین پخش است؛ در پروفاز فشرده می‌شود؛ در متافاز روی خط استوا قرار می‌گیرد؛ در آنافاز جدا می‌شود؛ در تلوفاز دو هسته شکل می‌گیرد؛ و در سیتوکینز صفحه سلولی ساخته می‌شود.</div><div class="notice">در یاخته‌های گیاهی پیاز، سانتریول و آستر جانوری به‌عنوان اجزای معمول نمایش داده نمی‌شوند. دوک تقسیم بدون نمایش سانتریول ترسیم شده است.</div>
+    <button id="compareBtn">مقایسه مرحله جاری با مرحله بعد</button><div id="compareInfo" class="info hidden"></div>
+   </section>
+   <section class="panel section" id="count">
+    <h3>📊 شمارش و تحلیل سلولی</h3><p>پس از دسته‌بندی سلول‌ها در بخش میکروسکوپ، تعداد و درصد هر مرحله و شاخص میتوزی محاسبه می‌شود.</p>
+    <div class="chart"><div class="pie" id="pieChart"></div><div class="barlist" id="barChart"></div></div>
+    <div class="control-grid" id="countSummary"></div>
+    <div class="info">شاخص میتوزی = (تعداد سلول‌های در حال تقسیم ÷ کل سلول‌های شمارش‌شده) × ۱۰۰</div>
+    <button class="primary" id="countDone">ثبت تحلیل در دفتر پژوهش</button>
+   </section>
+   <section class="panel section" id="missions">
+    <h3>🏅 مأموریت‌های پژوهشگر کوچک</h3><div id="missionList"></div><div class="info">با تکمیل هر مأموریت، امتیاز دریافت می‌کنید. راهنمایی علمی در هر بخش در دسترس است.</div>
+   </section>
+   <section class="panel section" id="quiz">
+    <h3>🧠 بانک سؤال علمی</h3><div class="control-grid"><div class="control"><label>سطح دشواری</label><select id="quizLevel"><option value="easy">آسان</option><option value="medium">متوسط</option><option value="hard">پیشرفته</option></select></div><div class="control"><label>نوع تمرین</label><button class="primary" id="newQuestion">سؤال جدید</button></div></div>
+    <div class="info"><div class="question" id="questionText">برای شروع، روی «سؤال جدید» بزنید.</div><div id="answers"></div><p id="quizFeedback" class="small"></p><b id="quizScore"></b></div>
+   </section>
+   <section class="panel section" id="report">
+    <h3>📓 دفتر پژوهش دانش‌آموز</h3><div class="control-grid"><div class="control"><label>نام دانش‌آموز</label><input id="studentName" placeholder="نام و نام خانوادگی"></div><div class="control"><label>تاریخ آزمایش</label><input id="experimentDate" type="date"></div></div>
+    <div class="control" style="margin-top:9px"><label>مشاهدات و یادداشت‌ها</label><textarea id="observations" rows="3" placeholder="آنچه زیر میکروسکوپ مشاهده کردید..."></textarea></div>
+    <div class="control" style="margin-top:9px"><label>نتیجه‌گیری علمی</label><textarea id="conclusion" rows="3" placeholder="از این آزمایش چه نتیجه‌ای گرفتید؟"></textarea></div>
+    <div class="toolbar"><button class="primary" id="saveReport">ذخیره دفتر پژوهش</button><button id="printReport">چاپ / ذخیره PDF</button><button class="gold" id="certificateBtn">صدور گواهی پژوهشگر</button></div>
+    <div id="certificate" class="certificate hidden"><h2>گواهی پژوهشگر کوچک زیست‌شناسی</h2><p>این گواهی به پاس انجام آزمایش مجازی</p><h3>«مشاهده تقسیم میتوز در ریشه پیاز»</h3><p>به دانش‌آموز پژوهشگر</p><strong id="certName">نام دانش‌آموز</strong><p>با امتیاز <b id="certScore">۰</b> از ۱۰۰ تقدیم می‌شود.</p><p>تاریخ: <span id="certDate"></span></p><p></p><small>آزمایشگاه مجازی زیست‌شناسی</small></div>
+   </section>
+  </div>
+  <aside class="panel">
+   <h3>🧭 راهنمای پژوهشگر</h3><div class="info"><b id="guideTitle">گام نخست: پرورش پیاز</b><p id="guideText" class="small">پیاز را در ظرف آب قرار دهید و با گذر زمان، رشد ریشه‌های سفید را مشاهده کنید.</p></div>
+   <h3>📋 مسیر آزمایش</h3><div id="sideSteps"></div>
+   <h3 style="margin-top:18px">🔎 نکته علمی</h3><div class="info small" id="scienceTip">بیشترین تقسیم سلولی در ناحیه مریستمی نزدیک نوک ریشه رخ می‌دهد؛ به همین دلیل این بخش برای مشاهده میتوز مناسب است.</div>
+   <h3 style="margin-top:18px">🏆 نشان‌ها</h3><div id="badges"><span class="pill">🔬 پژوهشگر تازه‌کار</span></div>
+   <div class="notice">این آزمایشگاه یک مدل آموزشی است. شکل سلول‌ها و مراحل تقسیم به‌صورت شماتیک و الگوریتمی ساخته شده‌اند و جایگزین تصویر میکروسکوپی واقعی یا دستورکار آزمایشگاه مدرسه نیستند.</div>
+  </aside>
+ </div>
+ <section class="panel hidden" id="reportPanel"></section>
+ <div class="footer">آزمایشگاه مجازی زیست‌شناسی | شبیه‌سازی آموزشی</div>
+</main>
+<div class="toast" id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(()=>{'use strict';
+const $=id=>document.getElementById(id), fa=n=>String(n).replace(/\d/g,d=>'۰۱۲۳۴۵۶۷۸۹'[+d]), toast=t=>{const x=$('toast');x.textContent=t;x.style.display='block';clearTimeout(window._toastTimer);window._toastTimer=setTimeout(()=>x.style.display='none',2600)};
+let state={day:1,score:0,mission:[false,false,false,false,false,false,false],sample:0,zone:false,classified:{interphase:0,prophase:0,metaphase:0,anaphase:0,telophase:0},quizCorrect:0,quizAsked:0,selectedCell:0,stage:0,slow:false};
+const stages=[
+{name:'اینترفاز',desc:'هسته و پوشش هسته مشخص‌اند. کروماتین به صورت رشته‌های پراکنده دیده می‌شود و یاخته برای تقسیم آماده می‌شود.'},
+{name:'پروفاز',desc:'کروماتین فشرده می‌شود و کروموزوم‌های دوکروماتیدی قابل مشاهده می‌شوند. دوک تقسیم شکل می‌گیرد و پوشش هسته به‌تدریج از بین می‌رود.'},
+{name:'متافاز',desc:'کروموزوم‌ها در صفحه استوایی یاخته ردیف می‌شوند. رشته‌های دوک به ناحیه کینه‌تکور متصل‌اند.'},
+{name:'آنافاز',desc:'کروماتیدهای خواهری از هم جدا می‌شوند و به سوی دو قطب مخالف یاخته حرکت می‌کنند.'},
+{name:'تلوفاز',desc:'در دو قطب، پوشش هسته‌ای جدید شکل می‌گیرد و کروموزوم‌ها به تدریج از حالت فشرده خارج می‌شوند.'},
+{name:'سیتوکینز',desc:'در یاخته گیاهی صفحه سلولی از مرکز آغاز می‌شود و به سمت دیواره پیش می‌رود تا دو یاخته دختر پدید آیند.'}
+];
+const stageKeys=['interphase','prophase','metaphase','anaphase','telophase'];
+const missionNames=['پرورش پیاز و مشاهده رشد ریشه','تشخیص ناحیه مریستمی','نمونه‌برداری از نوک ریشه','آماده‌سازی کامل لام','تنظیم میکروسکوپ و مشاهده میدان دید','تشخیص مراحل میتوز','شمارش و تحلیل سلول‌ها'];
+function addScore(n){state.score+=n;$('score').textContent=fa(state.score);save()}
+function completeMission(i){if(!state.mission[i]){state.mission[i]=true;addScore(15);renderMissions();toast('آفرین پژوهشگر! ۱۵ امتیاز دریافت کردی.')}updateStats()}
+function updateStats(){$('dayStat').textContent=fa(state.day);$('missionStat').textContent=fa(state.mission.filter(Boolean).length)+'/۷';}
+function save(){try{localStorage.setItem('onionMitosisLab',JSON.stringify(state))}catch(e){}}
+function load(){try{const x=JSON.parse(localStorage.getItem('onionMitosisLab'));if(x)state={...state,...x}}catch(e){} state.day=1;}
+load();updateStats();$('score').textContent=fa(state.score);$('dayRange').value=state.day;$('experimentDate').value=new Date().toISOString().slice(0,10);
+function grow(day){state.day=Math.max(1,Math.min(4,day));$('dayRange').value=state.day;$('rootLength').textContent=fa((.5+(state.day-1)*1.25).toFixed(1))+' سانتی‌متر';$('rootNumber').textContent=fa(4+state.day*2);updateStats();if(state.day>=2)completeMission(0);updateWorldRoots();save()}
+$('growBtn').onclick=$('dayBtn').onclick=()=>{grow(Math.min(4,state.day+1));toast('یک روز گذشت؛ ریشه‌ها رشد کردند.')};$('dayRange').oninput=e=>grow(+e.target.value);
+$('waterBtn').onclick=()=>toast('آب ظرف تازه شد؛ سطح آب را از نوار تنظیم کنید.');$('turnBtn').onclick=()=>{if(rootGroup)rootGroup.rotation.y+=Math.PI/3};$('rootBtn').onclick=()=>setCamera('root');$('labBtn').onclick=()=>setCamera('lab');$('waterLevel').oninput=e=>{if(waterMesh)waterMesh.position.y=-.12+(+e.target.value/100)*.7};
+function setCamera(m){$('cameraMode').value=m;if(camera){const p=m==='root'?[1.1,1.5,2.4]:m==='scope'?[2,1.4,2.5]:[4,3.2,6];camera.position.set(...p);camera.lookAt(0,.5,0)}}
+$('cameraMode').onchange=e=>setCamera(e.target.value);
+$('fullBtn').onclick=()=>{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.();else document.exitFullscreen?.()};
+$('resetBtn').onclick=()=>{if(confirm('همه پیشرفت این آزمایش پاک شود؟')){localStorage.removeItem('onionMitosisLab');location.reload()}};
+let sound=true,audioCtx;function beep(f=550){if(!sound)return;try{audioCtx=audioCtx||new(window.AudioContext||window.webkitAudioContext)();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.frequency.value=f;g.gain.value=.035;o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.09)}catch(e){}}
+$('soundBtn').onclick=()=>{sound=!sound;$('soundBtn').textContent=sound?'🔊 صدا: روشن':'🔇 صدا: خاموش';beep()};
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x===b));document.querySelectorAll('.section').forEach(x=>x.classList.toggle('active',x.id===b.dataset.tab));if(b.dataset.tab==='scope')renderCells();if(b.dataset.tab==='mitosis')drawCell();if(b.dataset.tab==='count')renderCounts();if(b.dataset.tab==='missions')renderMissions();});
+function goTab(id){document.querySelector(`[data-tab="${id}"]`).click()}
+$('growthDone').onclick=()=>{if(state.day<2){toast('برای مشاهده رشد، دست‌کم یک روز زمان را جلو ببرید.');return}completeMission(0);goTab('root')};
+const zones={cap:'کلاهک ریشه از سلول‌های محافظ تشکیل شده و از نوک ریشه هنگام نفوذ در خاک محافظت می‌کند.',meristem:'ناحیه مریستمی در پشت کلاهک قرار دارد. یاخته‌ها فعالانه تقسیم می‌شوند؛ بنابراین بهترین بخش برای مشاهده مراحل میتوز است.',elongation:'در ناحیه طویل‌شدن، یاخته‌های تازه‌ساخته‌شده طول می‌کشند و رشد طولی ریشه را ممکن می‌کنند.',differentiation:'در ناحیه تمایز، یاخته‌ها تخصصی می‌شوند و بافت‌هایی مانند تارهای کشنده شکل می‌گیرند.'};
+document.querySelectorAll('[data-zone]').forEach(b=>b.onclick=()=>{$('zoneInfo').textContent=zones[b.dataset.zone];$('zoneInfo').dataset.zone=b.dataset.zone;beep(680)});
+$('zoneDone').onclick=()=>{if($('zoneInfo').dataset.zone!=='meristem'){toast('برای نمونه‌برداری، ناحیه مریستمی را انتخاب کنید.');return}state.zone=true;completeMission(1);goTab('sample')};
+function drawRoot(){const c=$('rootDiagram'),ctx=c.getContext('2d');c.width=c.clientWidth*devicePixelRatio;c.height=c.clientHeight*devicePixelRatio;ctx.scale(devicePixelRatio,devicePixelRatio);const w=c.clientWidth,h=c.clientHeight;ctx.fillStyle='#061b2b';ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(w*.5,12);ctx.fillStyle='#d9b26a';ctx.beginPath();ctx.moveTo(-25,0);ctx.quadraticCurveTo(-34,90,-18,170);ctx.quadraticCurveTo(0,205,18,170);ctx.quadraticCurveTo(34,90,25,0);ctx.closePath();ctx.fill();let ys=[0,48,105,160];let colors=['#b8d7e7','#56d5c6','#7bcf91','#e5bd75'];ys.forEach((y,i)=>{ctx.fillStyle=colors[i];ctx.globalAlpha=.35;ctx.fillRect(-28,y,56,[45,55,55,35][i]);ctx.globalAlpha=1;ctx.fillStyle='#e8f7f5';ctx.font='11px Vazirmatn';ctx.textAlign='left';ctx.fillText(['کلاهک','مریستم','طویل‌شدن','تمایز'][i],38,y+24)});ctx.restore()}
+drawRoot();window.addEventListener('resize',drawRoot);
+let sampleNames=['برداشتن ریشه با پنس','برش نوک ریشه','انتقال به لام','افزودن محلول آماده‌سازی','رنگ‌آمیزی','قرار دادن لامل','فشردن نمونه','انتقال لام به میکروسکوپ'];
+const sampleDetails=[
+'ریشه سفید و جوان را نزدیک محل اتصال به پیاز با پنس جدا کنید؛ ریشه را له نکنید.',
+'حدود ۱ تا ۲ میلی‌متر از نوک ریشه را جدا کنید؛ این قطعه بافت مریستمی دارد.',
+'قطعه کوتاه ریشه را در مرکز لام شیشه‌ای قرار دهید.',
+'یک قطره از محلول آماده‌سازی شبیه‌سازی‌شده روی نمونه بریزید تا بافت برای رنگ‌پذیری آماده شود.',
+'رنگ مجازی را اضافه کنید تا هسته و کروموزوم‌ها واضح‌تر دیده شوند.',
+'لامل را با زاویه کم روی نمونه بخوابانید تا حباب هوا کمتر ایجاد شود.',
+'با فشار ملایم و یکنواخت، بافت را به لایه‌ای نازک تبدیل کنید؛ لامل را جابه‌جا نکنید.',
+'لام آماده را روی صفحه میکروسکوپ بگذارید و ابتدا با بزرگ‌نمایی کم میدان دید را پیدا کنید.'
+];
+function refreshSampleGuide(){
+ const i=Math.min(state.sample,7);
+ $('sampleStatus').textContent='مرحله '+fa(Math.min(state.sample+1,8))+' از ۸';
+ $('sampleStepText').textContent=state.sample>=8?'آماده‌اید؛ اکنون سلول‌ها را زیر میکروسکوپ بررسی کنید.':sampleDetails[i];
+ $('sampleFeedback').textContent=state.sample>=8?'✓ آماده مشاهده زیر میکروسکوپ.':'گام جاری: '+sampleNames[i];
+ $('sampleProgress').style.width=(state.sample/8*100)+'%';
+ $('sampleNext').textContent=state.sample>=8?'رفتن به میکروسکوپ':'انجام مرحله و ادامه ←';
+}
+$('sampleNext').onclick=()=>{
+ if(state.sample>=8){goTab('scope');return}
+ if(state.sample===0&&!state.zone){toast('ابتدا در بخش ساختمان ریشه، ناحیه مریستمی را انتخاب کنید.');return}
+ state.sample++;
+ if(state.sample===8){completeMission(2);completeMission(3);toast('آفرین! لام آماده مشاهده است.');goTab('scope')}
+ else {toast('مرحله انجام شد: '+sampleNames[state.sample-1]);beep(720)}
+ refreshSampleGuide();save();
+};
+refreshSampleGuide();
+document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sample;if(i>state.sample){toast('ابتدا مرحله قبلی را انجام دهید.');return}if(i===state.sample){state.sample++;$('sampleProgress').style.width=(state.sample/8*100)+'%';$('sampleStatus').textContent='مرحله '+fa(state.sample)+' از ۸';$('sampleFeedback').textContent='✓ '+sampleNames[i]+' انجام شد. '+(state.sample<8?'اکنون مرحله بعد را انجام دهید.':'لام آماده مشاهده است؛ به میکروسکوپ بروید.');beep(720);if(state.sample===8){completeMission(2);completeMission(3);goTab('scope')}save()}});
+document.querySelectorAll('[data-sample]').forEach(b=>b.onclick=()=>{const i=+b.dataset.sample;if(i!==state.sample){toast('برای جلوگیری از جاافتادن مراحل، از دکمه «انجام مرحله و ادامه» استفاده کنید.');return}if(state.sample===0&&!state.zone){toast('ابتدا ناحیه مریستمی را انتخاب کنید.');return}$('sampleNext').click()});
+function renderCells(){const box=$('cells');box.innerHTML='';const icons=['◉','✳','✚','◈','◎'];for(let i=0;i<30;i++){const b=document.createElement('button');b.className='cell'+(i===state.selectedCell?' selected':'');b.textContent=icons[(i*7+Math.floor(i/3))%5];b.title='یاخته '+fa(i+1);b.onclick=()=>{state.selectedCell=i;box.querySelectorAll('.cell').forEach((x,j)=>x.classList.toggle('selected',j===i));$('cellHint').textContent='یاخته شماره '+fa(i+1)+' انتخاب شد. مرحله را تعیین و ثبت کنید.'};box.appendChild(b)}}
+renderCells();$('classify').onclick=()=>{if(state.sample<8){toast('ابتدا لام را آماده و به میکروسکوپ منتقل کنید.');return}const key=$('cellStage').value;state.classified[key]++;$('cellHint').textContent='یاخته '+fa(state.selectedCell+1)+' در گروه '+$('cellStage').selectedOptions[0].text+' ثبت شد.';renderCounts();completeMission(4);if(Object.values(state.classified).reduce((a,b)=>a+b,0)>=5)completeMission(5);save();beep(800)};
+$('magnification').onchange=()=>{completeMission(4);$('cellHint').textContent='بزرگ‌نمایی روی '+$('magnification').value+' تنظیم شد.'};$('light').oninput=e=>$('cells').style.filter=`brightness(${.45+e.target.value/100})`;$('focus').oninput=e=>$('focusLabel').textContent=+e.target.value>7?'جست‌وجوی دقیق':'وضوح متوسط';$('field').oninput=e=>$('fieldLabel').textContent=+e.target.value<35?'سمت چپ نمونه':+e.target.value>65?'سمت راست نمونه':'مرکز نمونه';
+function renderCounts(){const names=['اینترفاز','پروفاز','متافاز','آنافاز','تلوفاز'],keys=stageKeys,colors=['#69c9e8','#8ce5a5','#ffd477','#b49aff','#f28e9a'];let vals=keys.map(k=>state.classified[k]),total=vals.reduce((a,b)=>a+b,0);let acc=0,parts=vals.map((v,i)=>{let a=acc;acc+=total?v/total*100:0;return `${colors[i]} ${a}% ${acc}%`});$('pieChart').style.background=total?`conic-gradient(${vals.map((v,i)=>`${colors[i]} ${vals.slice(0,i).reduce((a,b)=>a+b,0)/total*100}% ${vals.slice(0,i+1).reduce((a,b)=>a+b,0)/total*100}%`).join(',')})`:'conic-gradient(#24495a 0 100%)';$('barChart').innerHTML=names.map((n,i)=>`<div class="barrow"><span>${n}</span><div class="bar"><i style="width:${total?vals[i]/Math.max(...vals,1)*100:0}%;background:${colors[i]}"></i></div><b>${fa(vals[i])}</b></div>`).join('');let mit=vals.slice(1).reduce((a,b)=>a+b,0);$('countSummary').innerHTML=`<div class="stat"><b>${fa(total)}</b><span>کل سلول‌ها</span></div><div class="stat"><b>${fa(mit)}</b><span>سلول‌های در حال تقسیم</span></div><div class="stat"><b>${fa(total? (mit/total*100).toFixed(1):0)}٪</b><span>شاخص میتوزی</span></div>`}
+$('countDone').onclick=()=>{renderCounts();completeMission(6);$('observations').value+='\\nتعداد سلول‌های شمارش‌شده: '+Object.values(state.classified).reduce((a,b)=>a+b,0);goTab('report')};
+function renderMissions(){$('missionList').innerHTML=missionNames.map((n,i)=>`<div class="mission ${state.mission[i]?'done':''}"><span>${state.mission[i]?'✅':'⬜'}</span><span>${n}</span><span style="margin-right:auto" class="small">${state.mission[i]?'تکمیل شد':'۱۵ امتیاز'}</span></div>`).join('');$('sideSteps').innerHTML=missionNames.map((n,i)=>`<div class="mission small"><span>${state.mission[i]?'✅':'◻'}</span>${n}</div>`).join('');$('badges').innerHTML=state.mission.filter(Boolean).length>=7?'<span class="pill">🏅 دانشمند سلولی</span><span class="pill">🧬 متخصص میتوز</span>':'<span class="pill">🔬 پژوهشگر تازه‌کار</span><span class="pill">⭐ '+fa(state.mission.filter(Boolean).length)+' مأموریت تکمیل‌شده</span>'}
+renderMissions();
+const qs=[
+['easy','در کدام ناحیه ریشه تقسیم سلولی بیشتر رخ می‌دهد؟',['کلاهک','مریستمی','طویل‌شدن','تمایز'],1,'یاخته‌های مریستم فعالانه تقسیم می‌شوند.'],
+['easy','در اینترفاز ماده ژنتیکی بیشتر به چه شکلی دیده می‌شود؟',['کروماتین پراکنده','کروموزوم‌های ردیف‌شده','کروماتیدهای جدا','صفحه سلولی'],0,'در اینترفاز کروماتین حالت گسترده‌تری دارد.'],
+['easy','در متافاز کروموزوم‌ها کجا قرار می‌گیرند؟',['دو قطب','صفحه استوایی','بیرون یاخته','داخل واکوئل'],1,'کروموزوم‌ها در صفحه استوایی ردیف می‌شوند.'],
+['easy','کدام ساختار از نوک ریشه محافظت می‌کند؟',['تار کشنده','کلاهک','آوند چوبی','صفحه سلولی'],1,'کلاهک از نوک ظریف ریشه محافظت می‌کند.'],
+['easy','در آنافاز چه اتفاقی رخ می‌دهد؟',['تکثیر DNA','جداشدن کروماتیدهای خواهری','تشکیل کلاهک','ساخت دیواره بیرونی'],1,'کروماتیدهای خواهری به دو قطب می‌روند.'],
+['easy','در یاخته گیاهی سیتوکینز با چه ساختاری آغاز می‌شود؟',['شیار تقسیم','صفحه سلولی','آستر','سانتریول'],1,'صفحه سلولی از مرکز به سمت دیواره گسترش می‌یابد.'],
+['easy','برای دیدن کروموزوم‌ها کدام بخش ریشه مناسب‌تر است؟',['ناحیه تمایز','ناحیه مریستمی','تار کشنده','بخش پیر ریشه'],1,'در مریستم تعداد زیادی یاخته در حال تقسیم وجود دارد.'],
+['easy','لامل در آماده‌سازی نمونه چه نقشی دارد؟',['رنگ‌زدایی','پوشاندن نمونه','تولید نور','تکثیر یاخته'],1,'لامل روی نمونه قرار می‌گیرد تا آن را بپوشاند.'],
+['easy','در تلوفاز چه چیزی شکل می‌گیرد؟',['دو هسته جدید','یک هسته ناپدیدشونده برای همیشه','دوک جدید در هر یاخته','ریشه جدید'],0,'پوشش هسته‌ای در اطراف هر مجموعه کروموزومی بازسازی می‌شود.'],
+['easy','میتوز معمولاً چه نتیجه‌ای دارد؟',['چهار یاخته متفاوت','دو یاخته دختر با اطلاعات ژنتیکی مشابه','یک یاخته بدون هسته','دو گامت'],1,'میتوز همراه با سیتوکینز معمولاً دو یاخته دختر ایجاد می‌کند.'],
+['medium','ترتیب درست مراحل پس از اینترفاز کدام است؟',['متافاز، پروفاز، آنافاز، تلوفاز','پروفاز، متافاز، آنافاز، تلوفاز','آنافاز، متافاز، پروفاز، تلوفاز','تلوفاز، پروفاز، متافاز، آنافاز'],1,'ترتیب اصلی: پروفاز، متافاز، آنافاز، تلوفاز.'],
+['medium','اگر کروموزوم‌ها در یک ردیف میانی دیده شوند، محتمل‌ترین مرحله چیست؟',['پروفاز','متافاز','آنافاز','اینترفاز'],1,'ردیف‌شدن در صفحه استوایی ویژگی متافاز است.'],
+['medium','چرا نوک ریشه پیاز برای مشاهده میتوز مناسب است؟',['سلول‌های آن مرده‌اند','بافت مریستمی و تقسیم فعال دارد','رنگدانه بیشتری دارد','دیواره ندارد'],1,'بافت مریستمی محل تقسیم فعال سلول‌هاست.'],
+['medium','در آنافاز، اگر کروماتیدها به دو قطب نرسند چه پیامدی ممکن است رخ دهد؟',['توزیع نامساوی کروموزوم‌ها','افزایش نور میکروسکوپ','تبدیل هسته به واکوئل','رشد سریع‌تر ریشه'],0,'اختلال در جدایش می‌تواند توزیع نامساوی ماده ژنتیکی ایجاد کند.'],
+['medium','اگر ۲۰ سلول شمرده شود و ۵ سلول در میتوز باشند، شاخص میتوزی چند درصد است؟',['۵٪','۲۰٪','۲۵٪','۴۰٪'],2,'۵ تقسیم بر ۲۰ و ضرب در ۱۰۰ برابر ۲۵ درصد است.'],
+['medium','کدام مورد در یاخته ریشه پیاز معمول نیست؟',['دیواره سلولی','صفحه سلولی','سانتریول و آستر جانوری','کروموزوم'],2,'یاخته‌های گیاهی عالی معمولاً سانتریول و آستر جانوری ندارند.'],
+['medium','چرا رنگ‌آمیزی نمونه مفید است؟',['افزایش اندازه سلول','نمایان‌تر شدن ساختارهای هسته‌ای و کروموزوم‌ها','تولید کروموزوم','توقف همه واکنش‌ها'],1,'رنگ‌آمیزی کنتراست ساختارهای سلولی را بیشتر می‌کند.'],
+['medium','کدام مرحله بلافاصله پیش از آنافاز قرار دارد؟',['تلوفاز','متافاز','اینترفاز','سیتوکینز'],1,'پس از متافاز و جدایش کروماتیدها، آنافاز آغاز می‌شود.'],
+['medium','اگر صفحه سلولی از مرکز به پیرامون گسترش یابد، این نشانه چیست؟',['سیتوکینز گیاهی','پروفاز','تکثیر DNA','تمایز ریشه'],0,'صفحه سلولی در سیتوکینز یاخته گیاهی شکل می‌گیرد.'],
+['medium','در شمارش ۴۰ سلول، ۱۰ پروفاز و ۶ متافاز ثبت شده‌اند. مجموع درصد این دو مرحله چقدر است؟',['۱۶٪','۲۵٪','۴۰٪','۶۴٪'],2,'۱۶ از ۴۰ برابر ۴۰ درصد است.'],
+['hard','دانش‌آموزی فقط سلول‌های دارای کروموزوم فشرده را می‌شمارد. کدام سوگیری رخ می‌دهد؟',['کم‌شماری اینترفاز و برآورد نادرست فراوانی مراحل','افزایش تعداد کل سلول‌ها','حذف دیواره سلولی','تبدیل متافاز به تلوفاز'],0,'بخش بزرگی از چرخه سلولی در اینترفاز می‌گذرد؛ حذف آن تحلیل را مخدوش می‌کند.'],
+['hard','در نمونه‌ای از ۵۰ سلول، ۳۵ اینترفاز و ۱۵ سلول میتوزی دیده شد. شاخص میتوزی؟',['۱۵٪','۳۰٪','۳۵٪','۷۰٪'],1,'۱۵ تقسیم بر ۵۰ ضرب در ۱۰۰ برابر ۳۰ درصد است.'],
+['hard','اگر پوشش هسته‌ای هنوز کاملاً سالم باشد و کروماتین پراکنده دیده شود، کدام مرحله محتمل‌تر است؟',['آنافاز','اینترفاز','متافاز','تلوفاز'],1,'این ویژگی‌ها با اینترفاز سازگارند.'],
+['hard','در تصویر فرضی، دو گروه کروماتیدی در حال دورشدن از مرکزند. مرحله چیست؟',['پروفاز','متافاز','آنافاز','تلوفاز'],2,'حرکت کروماتیدهای خواهری به دو قطب ویژگی آنافاز است.'],
+['hard','چرا نمونه‌برداری از بخش دورتر و تمایزیافته ریشه انتخاب مناسبی نیست؟',['سلول‌ها معمولاً کمتر تقسیم می‌شوند','سلول‌ها DNA ندارند','دیواره سلولی از بین رفته','هیچ هسته‌ای وجود ندارد'],0,'در ناحیه تمایز، بیشتر سلول‌ها تخصصی شده و نرخ تقسیم پایین‌تری دارند.'],
+['hard','اگر در ۶۰ سلول، ۴۲ اینترفاز و ۱۸ سلول در مراحل میتوزی باشند، کدام نتیجه درست است؟',['شاخص میتوزی ۱۸٪','شاخص میتوزی ۳۰٪','شاخص میتوزی ۴۲٪','شاخص میتوزی ۷۰٪'],1,'۱۸ تقسیم بر ۶۰ برابر ۰٫۳ یا ۳۰ درصد است.'],
+['hard','کدام مشاهده نشان می‌دهد سیتوکینز گیاهی در حال انجام است؟',['صفحه‌ای در مرکز سلول در حال گسترش است','کروماتین در هسته پخش است','کروموزوم‌ها در استوا ردیف‌اند','کروماتیدها از هم جدا می‌شوند'],0,'صفحه سلولی از مرکز به طرف دیواره رشد می‌کند.'],
+['hard','چرا باید بزرگ‌نمایی و وضوح میکروسکوپ را جداگانه تنظیم کرد؟',['بزرگ‌نمایی به‌تنهایی وضوح را تضمین نمی‌کند','وضوح فقط رنگ را عوض می‌کند','بزرگ‌نمایی تعداد سلول را زیاد می‌کند','وضوح باعث تقسیم سلول می‌شود'],0,'تصویر بزرگ‌تر لزوماً واضح‌تر نیست؛ فوکوس و نور نیز اهمیت دارند.'],
+['hard','در یک میدان دید تصادفی ۳۰ سلول شمارش شده‌اند؛ ۹ سلول در مراحل میتوز هستند. بهترین تفسیر چیست؟',['شاخص میتوزی نمونه ۳۰٪ است','همه ریشه ۳۰٪ سلول میتوزی دارد','۹ سلول حتماً آنافازند','نمونه حتماً آلوده است'],0,'در همین شمارش، نسبت سلول‌های میتوزی ۹ از ۳۰ یعنی ۳۰ درصد است؛ تعمیم نیازمند نمونه‌گیری مناسب است.'],
+['hard','کدام روش برای کاهش خطای شمارش مناسب‌تر است؟',['شمارش چند میدان دید و ثبت معیارهای یکسان','انتخاب فقط سلول‌های واضح و حذف بقیه بدون ثبت','شمارش یک سلول چند بار','تغییر تعریف مراحل در میانه کار'],0,'نمونه‌گیری از چند میدان دید و معیار ثابت، قابلیت اعتماد را بیشتر می‌کند.']
+];
+let currentQ=null;
+function newQuestion(){const level=$('quizLevel').value,list=qs.filter(q=>q[0]===level);currentQ=list[Math.floor(Math.random()*list.length)];$('questionText').textContent=currentQ[1];$('answers').innerHTML='';$('quizFeedback').textContent='';currentQ[2].forEach((a,i)=>{const b=document.createElement('button');b.className='option';b.textContent=' '+fa(i+1)+' ـ '+a;b.onclick=()=>answer(i,b);$('answers').appendChild(b)});state.quizAsked++;$('quizScore').textContent='پاسخ درست: '+fa(state.quizCorrect)+' از '+fa(state.quizAsked); }
+function answer(i,b){if($('answers').dataset.done)return;$('answers').dataset.done='1';const bs=[...$('answers').children];bs.forEach((x,j)=>{if(j===currentQ[3])x.classList.add('correct');else if(j===i)x.classList.add('wrong');x.disabled=true});if(i===currentQ[3]){state.quizCorrect++;addScore(5);$('quizFeedback').textContent='آفرین! ۵ امتیاز گرفتی. '+currentQ[4];beep(900)}else $('quizFeedback').textContent='این بار نه؛ پاسخ درست: '+currentQ[2][currentQ[3]]+'. '+currentQ[4];$('quizScore').textContent='پاسخ درست: '+fa(state.quizCorrect)+' از '+fa(state.quizAsked);save()}
+$('newQuestion').onclick=()=>{$('answers').dataset.done='';newQuestion()};
+let stageTimer=null;function setStage(i){state.stage=(i+6)%6;const s=stages[state.stage];$('stageName').textContent=s.name;$('stageDesc').textContent=s.desc;$('stageCounter').textContent='مرحله '+fa(state.stage+1)+' از ۶';$('stageMeter').style.width=((state.stage+1)/6*100)+'%';drawCell();document.querySelectorAll('#stageSelect button').forEach((b,j)=>b.classList.toggle('primary',j===state.stage));}
+function makeStageButtons(){stages.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s.name;b.onclick=()=>{stopStage();setStage(i)};$('stageSelect').appendChild(b)})}
+function stopStage(){if(stageTimer)clearInterval(stageTimer);stageTimer=null}
+$('playStage').onclick=()=>{stopStage();stageTimer=setInterval(()=>{if(state.stage===5){stopStage();completeMission(5)}else setStage(state.stage+1)},state.slow?2200:1100);beep(600)};
+$('pauseStage').onclick=stopStage;$('prevStage').onclick=()=>{stopStage();setStage(state.stage-1)};$('nextStage').onclick=()=>{stopStage();setStage(state.stage+1)};$('stepStage').onclick=()=>{stopStage();setStage(state.stage+1)};$('slowStage').onclick=()=>{state.slow=!state.slow;$('slowStage').textContent=state.slow?'🐇 سرعت معمول':'🐢 حرکت آهسته';if(stageTimer)$('playStage').click()};$('repeatStage').onclick=()=>{stopStage();setStage(0);$('playStage').click()};$('compareBtn').onclick=()=>{$('compareInfo').classList.remove('hidden');$('compareInfo').textContent='مقایسه: '+stages[state.stage].name+' با '+stages[(state.stage+1)%6].name+' — '+stages[state.stage].desc+' سپس '+stages[(state.stage+1)%6].desc};makeStageButtons();setStage(0);
+function drawCell(){const c=$('cellCanvas'),ctx=c.getContext('2d'),d=devicePixelRatio;c.width=c.clientWidth*d;c.height=c.clientHeight*d;ctx.scale(d,d);const w=c.clientWidth,h=c.clientHeight;ctx.fillStyle='#061b2b';ctx.fillRect(0,0,w,h);ctx.save();ctx.translate(w/2,h/2);ctx.strokeStyle='#b9e8c5';ctx.lineWidth=3;ctx.fillStyle='#143d4a';ctx.beginPath();ctx.roundRect(-w*.39,-h*.31,w*.78,h*.62,28);ctx.fill();ctx.stroke();const st=state.stage;ctx.strokeStyle='#70c9ed';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,0,st===5?18:47,st===5?15:35,0,0,Math.PI*2);if(st===0||st===1||st===4)ctx.stroke();if(st===0){ctx.strokeStyle='#dfb8ff';for(let i=0;i<13;i++){ctx.beginPath();ctx.moveTo(-27+Math.random()*54,-22+Math.random()*44);ctx.bezierCurveTo(-15, -20, 15,20,20,0);ctx.stroke()}}else{let n=8;for(let i=0;i<n;i++){let x,y;if(st<=2){x=(i-3.5)*12;y=st===2?0:Math.sin(i*3)*20}else if(st===3){x=(i%4-1.5)*12+(i<4?-75:75);y=(Math.floor(i/4)-.5)*18}else{x=(i%4-1.5)*12+(i<4?-70:70);y=(Math.floor(i/4)-.5)*18}ctx.save();ctx.translate(x,y);ctx.rotate(.6);ctx.strokeStyle='#f3c7f5';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(-6,-12);ctx.lineTo(6,12);ctx.moveTo(6,-12);ctx.lineTo(-6,12);ctx.stroke();ctx.restore()}}
+if(st>=1&&st<=3){ctx.strokeStyle='#56d8ca';ctx.lineWidth=1;for(let j=0;j<7;j++){ctx.beginPath();ctx.moveTo(-w*.28,-20+j*7);ctx.quadraticCurveTo(0,-75+j*22,w*.28,20-j*7);ctx.stroke()}}
+if(st===5){ctx.strokeStyle='#ffd477';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(0,-h*.28);ctx.lineTo(0,h*.28);ctx.stroke();ctx.beginPath();ctx.ellipse(-w*.19,0,20,15,0,0,Math.PI*2);ctx.ellipse(w*.19,0,20,15,0,0,Math.PI*2);ctx.stroke()}
+ctx.restore()}
+drawCell();window.addEventListener('resize',drawCell);
+$('saveReport').onclick=()=>{const r={name:$('studentName').value,date:$('experimentDate').value,observations:$('observations').value,conclusion:$('conclusion').value,state};localStorage.setItem('mitosisReport',JSON.stringify(r));toast('دفتر پژوهش ذخیره شد.');};
+$('printReport').onclick=()=>{const panel=$('reportPanel');panel.innerHTML=`<h2>دفتر پژوهش آزمایش میتوز در ریشه پیاز</h2><p>نام: ${$('studentName').value||'—'} | تاریخ: ${$('experimentDate').value||'—'}</p><h3>مشاهدات</h3><p>${$('observations').value||'—'}</p><h3>نتیجه‌گیری</h3><p>${$('conclusion').value||'—'}</p><p>امتیاز: ${fa(state.score)} | تعداد سلول‌های ثبت‌شده: ${fa(Object.values(state.classified).reduce((a,b)=>a+b,0))}</p><p></p>`;window.print()};
+$('certificateBtn').onclick=()=>{if(state.mission.filter(Boolean).length<5){toast('برای دریافت گواهی، دست‌کم ۵ مأموریت را تکمیل کنید.');return}if(!$('studentName').value.trim()){toast('ابتدا نام دانش‌آموز را وارد کنید.');return}$('certificate').classList.remove('hidden');$('certName').textContent=$('studentName').value;$('certScore').textContent=fa(Math.min(100,state.score));$('certDate').textContent=$('experimentDate').value||new Date().toLocaleDateString('fa-IR');toast('گواهی پژوهشگر آماده شد؛ می‌توانید چاپ کنید.')};
+function updateWorldRoots(){if(rootGroup){rootGroup.children.forEach((r,i)=>{if(r.userData.root)r.scale.y=(.45+state.day*.22)*(1+(i%3)*.08)})}}
+/* Three.js scene: restrained biology lab, realistic onion silhouette and fine roots. */
+let renderer,scene,camera,rootGroup,waterMesh,worldControls={drag:false,x:0,y:0},worldCanvas=$('world');
+function roundedBox(w,h,d,color,x,y,z){
+ const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color,roughness:.82}));
+ m.position.set(x,y,z);scene.add(m);return m;
+}
+function initWorld(){
+ if(!window.THREE){drawFallback();return}
+ try{
+  scene=new THREE.Scene();scene.background=new THREE.Color(0x18252b);scene.fog=new THREE.Fog(0x18252b,12,25);
+  camera=new THREE.PerspectiveCamera(42,1,.1,100);camera.position.set(3.8,2.7,6.8);camera.lookAt(0,.7,0);
+  renderer=new THREE.WebGLRenderer({canvas:worldCanvas,antialias:true,alpha:false});
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(worldCanvas.clientWidth,worldCanvas.clientHeight,false);
+  renderer.shadowMap.enabled=true;
+  scene.add(new THREE.HemisphereLight(0xe4f0ed,0x44443b,1.55));
+  const key=new THREE.DirectionalLight(0xfff1d8,2.1);key.position.set(3,7,5);key.castShadow=true;scene.add(key);
+  const fill=new THREE.PointLight(0xc3e6ee,.65,12);fill.position.set(-3,3,2);scene.add(fill);
+
+  // Neutral laboratory bench and softly lit rear wall.
+  const bench=new THREE.Mesh(new THREE.BoxGeometry(10,.22,6),new THREE.MeshStandardMaterial({color:0x59645f,roughness:.9}));
+  bench.position.set(0,-.16,0);bench.receiveShadow=true;scene.add(bench);
+  const wall=new THREE.Mesh(new THREE.PlaneGeometry(14,7),new THREE.MeshStandardMaterial({color:0x34434a,roughness:1}));
+  wall.position.set(0,2.7,-3.15);scene.add(wall);
+
+  // Clear cylindrical vessel with a modest water level.
+  const jar=new THREE.Mesh(new THREE.CylinderGeometry(.52,.55,1.35,64,1,true),
+   new THREE.MeshPhysicalMaterial({color:0xc9e1df,transparent:true,opacity:.16,roughness:.12,side:THREE.DoubleSide}));
+  jar.position.set(-1.35,.72,0);scene.add(jar);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(.52,.025,10,64),new THREE.MeshStandardMaterial({color:0xcbd8d4,metalness:.18,roughness:.28}));
+  rim.rotation.x=Math.PI/2;rim.position.set(-1.35,1.4,0);scene.add(rim);
+  waterMesh=new THREE.Mesh(new THREE.CylinderGeometry(.49,.49,.42,64),
+   new THREE.MeshPhysicalMaterial({color:0x78b8c2,transparent:true,opacity:.34,roughness:.12}));
+  waterMesh.position.set(-1.35,.32,0);scene.add(waterMesh);
+
+  rootGroup=new THREE.Group();rootGroup.position.set(-1.35,1.47,0);scene.add(rootGroup);
+
+  // Onion: tapered shoulder, broad middle, narrowed basal end; no decorative extra layers.
+  const onionProfile=[
+   new THREE.Vector2(0,-.48),new THREE.Vector2(.18,-.46),new THREE.Vector2(.32,-.36),
+   new THREE.Vector2(.40,-.18),new THREE.Vector2(.43,.05),new THREE.Vector2(.40,.27),
+   new THREE.Vector2(.32,.45),new THREE.Vector2(.20,.58),new THREE.Vector2(.105,.66),
+   new THREE.Vector2(.085,.78),new THREE.Vector2(.07,.82),new THREE.Vector2(0,.82)
+  ];
+  const onion=new THREE.Mesh(new THREE.LatheGeometry(onionProfile,64),
+   new THREE.MeshStandardMaterial({color:0x987044,roughness:.96}));
+  onion.castShadow=true;rootGroup.add(onion);
+
+  // Subtle dry outer skin folds, kept sparse and close to the bulb surface.
+  const skinMat=new THREE.MeshStandardMaterial({color:0xb38a55,roughness:1,transparent:true,opacity:.45});
+  for(let i=0;i<5;i++){
+   const a=i*Math.PI*2/5;
+   const pts=[];
+   for(let j=0;j<=12;j++){
+    const y=-.39+j*.078;
+    const r=(.36*Math.sqrt(Math.max(.12,1-Math.pow((y-.02)/.64,2))))+.006;
+    pts.push(new THREE.Vector3(Math.cos(a)*r,y,Math.sin(a)*r));
+   }
+   const curve=new THREE.CatmullRomCurve3(pts);
+   rootGroup.add(new THREE.Mesh(new THREE.TubeGeometry(curve,24,.004,5,false),skinMat));
+  }
+  // Flat basal plate where the roots emerge.
+  const plate=new THREE.Mesh(new THREE.CylinderGeometry(.22,.25,.055,48),
+   new THREE.MeshStandardMaterial({color:0x6f5537,roughness:1}));
+  plate.position.y=-.47;rootGroup.add(plate);
+
+  // Numerous fine, tapered, naturally downward-growing roots.
+  for(let i=0;i<22;i++){
+   const a=i*2.399, len=1.0+(i%6)*.12, drift=Math.sin(i*1.41)*.12;
+   const p0=new THREE.Vector3(Math.cos(a)*.11,-.49,Math.sin(a)*.11);
+   const p1=new THREE.Vector3(Math.cos(a)*.15+drift,-.72,Math.sin(a)*.15);
+   const p2=new THREE.Vector3(Math.cos(a+.08)*.22+drift*1.3,-.49-len*.66,Math.sin(a+.08)*.22);
+   const p3=new THREE.Vector3(Math.cos(a+.16)*(.28+(i%3)*.025)+drift*1.5,-.49-len,Math.sin(a+.16)*(.28+(i%3)*.025));
+   const curve=new THREE.CatmullRomCurve3([p0,p1,p2,p3]);
+   const root=new THREE.Mesh(new THREE.TubeGeometry(curve,32,.009,6,false),
+    new THREE.MeshStandardMaterial({color:i%4===0?0xd9d0b9:0xe8e2d2,roughness:.9}));
+   root.userData.root=true;root.castShadow=true;rootGroup.add(root);
+   if(i%2===0){
+    for(let j=0;j<2;j++){
+     const t=.42+j*.2,pt=curve.getPoint(t),q=pt.clone().add(new THREE.Vector3(Math.cos(a+j)*.075,-.12,Math.sin(a+j)*.075));
+     const lateral=new THREE.CatmullRomCurve3([pt,q]);
+     const sideRoot=new THREE.Mesh(new THREE.TubeGeometry(lateral,8,.0045,5,false),
+      new THREE.MeshStandardMaterial({color:0xded7c7,roughness:1}));
+     sideRoot.userData.root=true;rootGroup.add(sideRoot);
+    }
+   }
+  }
+
+  // A real-world style compound microscope, simplified and placed to the right.
+  const scope=new THREE.Group();scope.position.set(1.65,0,-.15);scene.add(scope);
+  const metal=new THREE.MeshStandardMaterial({color:0x66757a,metalness:.62,roughness:.34});
+  const dark=new THREE.MeshStandardMaterial({color:0x26343a,metalness:.45,roughness:.38});
+  const foot=new THREE.Mesh(new THREE.BoxGeometry(1.18,.15,.82),dark);foot.position.y=.08;scope.add(foot);
+  const baseColumn=new THREE.Mesh(new THREE.BoxGeometry(.2,.72,.2),metal);baseColumn.position.set(.35,.47,0);scope.add(baseColumn);
+  const arm=new THREE.Mesh(new THREE.TorusGeometry(.43,.085,14,40,Math.PI*1.35),metal);
+  arm.rotation.z=Math.PI/2;arm.position.set(.05,.88,0);scope.add(arm);
+  const tube=new THREE.Mesh(new THREE.CylinderGeometry(.115,.15,.78,28),dark);
+  tube.position.set(-.12,1.35,0);tube.rotation.z=-.22;scope.add(tube);
+  const eyepiece=new THREE.Mesh(new THREE.CylinderGeometry(.13,.13,.22,28),metal);
+  eyepiece.position.set(-.21,1.83,0);eyepiece.rotation.z=-.22;scope.add(eyepiece);
+  const nose=new THREE.Mesh(new THREE.CylinderGeometry(.16,.12,.17,28),metal);nose.position.set(-.02,.91,0);scope.add(nose);
+  for(let i=0;i<3;i++){
+   const obj=new THREE.Mesh(new THREE.CylinderGeometry(.035,.05,.28,16),dark);
+   obj.position.set(-.02+i*.07,.76,-.07+i*.04);obj.rotation.z=-.18;scope.add(obj);
+  }
+  const stage=new THREE.Mesh(new THREE.BoxGeometry(.72,.055,.58),dark);stage.position.set(-.04,.55,0);scope.add(stage);
+  const slide=new THREE.Mesh(new THREE.BoxGeometry(.52,.012,.28),new THREE.MeshPhysicalMaterial({color:0xc9e6e3,transparent:true,opacity:.62}));
+  slide.position.set(-.04,.59,0);scope.add(slide);
+  const resize=()=>{const w=worldCanvas.clientWidth,h=worldCanvas.clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+  window.addEventListener('resize',resize);
+  let dragging=false,lastX=0,lastY=0;
+  worldCanvas.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;worldCanvas.setPointerCapture(e.pointerId)});
+  worldCanvas.addEventListener('pointermove',e=>{if(!dragging)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;lastX=e.clientX;lastY=e.clientY;scene.rotation.y+=dx*.004;camera.position.y=Math.max(.6,Math.min(4,camera.position.y-dy*.008));camera.lookAt(0,.65,0)});
+  worldCanvas.addEventListener('pointerup',()=>dragging=false);
+  worldCanvas.addEventListener('wheel',e=>{camera.position.multiplyScalar(e.deltaY>0?1.05:.95);camera.position.clampLength(3,11);camera.lookAt(0,.65,0);e.preventDefault()},{passive:false});
+  (function animate(){requestAnimationFrame(animate);if(renderer)renderer.render(scene,camera)})();
+  resize();
+ }catch(e){console.warn(e);drawFallback()}
+}
+function drawFallback(){const c=worldCanvas,ctx=c.getContext('2d');function paint(){const w=c.width=c.clientWidth*devicePixelRatio,h=c.height=c.clientHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0);ctx.fillStyle='#18252b';ctx.fillRect(0,0,w,h);ctx.fillStyle='#59645f';ctx.fillRect(0,250,w,100);ctx.fillStyle='#c9e1df';ctx.globalAlpha=.35;ctx.fillRect(w*.20,120,100,130);ctx.globalAlpha=1;ctx.fillStyle='#987044';ctx.beginPath();ctx.moveTo(w*.25,75);ctx.bezierCurveTo(w*.18,100,w*.18,155,w*.25,175);ctx.bezierCurveTo(w*.32,155,w*.32,100,w*.25,75);ctx.fill();ctx.strokeStyle='#e8e2d2';ctx.lineWidth=2;for(let i=0;i<14;i++){ctx.beginPath();ctx.moveTo(w*.25,175);ctx.lineTo(w*(.22+i*.005),245+(i%3)*8);ctx.stroke();}ctx.fillStyle='#e9f2ef';ctx.font='14px sans-serif';ctx.fillText('مدل نمایشی پیاز و ریشه',18,28)}paint();window.addEventListener('resize',paint)}
+initWorld();
+renderCounts();
+})();
+</script>
+</body></html>
